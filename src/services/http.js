@@ -9,3 +9,7 @@ export async function request(path, options = {}) {
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response.status === 204 ? null : response.json()
 }
+
+// json-server turns numeric-looking query values ("1") into numbers, so `?authorId=1` never matches string ids.
+// Filtering on the client with String() comparison works for every id.
+export const where = (field, value) => (item) => String(item[field]) === String(value)

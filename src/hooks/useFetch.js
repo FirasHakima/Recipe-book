@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 
 // Custom hook 1: runs a service call and exposes data / isLoading / error / refetch.
 // `fetcher` must be stable (a service function or a useCallback) and receives an AbortSignal.
-function useFetch(fetcher) {
+// Option pollMs: refetch silently every N ms (used for live comments and chat).
+function useFetch(fetcher, { pollMs = 0 } = {}) {
   const [data, setData] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -25,6 +26,13 @@ function useFetch(fetcher) {
   }, [fetcher, version])
 
   const refetch = useCallback(() => setVersion((v) => v + 1), [])
+
+  useEffect(() => {
+    if (!pollMs) return undefined
+    const timer = setInterval(refetch, pollMs)
+    return () => clearInterval(timer)
+  }, [pollMs, refetch])
+
   return { data, isLoading, error, refetch }
 }
 

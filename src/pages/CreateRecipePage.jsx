@@ -12,6 +12,7 @@ import { categories } from '../data/categories'
 import { createRecipe } from '../services/recipeService'
 import { parseIngredients, parseSteps } from '../utils/ingredients'
 import { useToast } from '../context/ToastContext'
+import { useAuth } from '../context/AuthContext'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
 const recipeSchema = z.object({
@@ -25,9 +26,10 @@ const recipeSchema = z.object({
 })
 
 function CreateRecipePage() {
-  useDocumentTitle('Add a recipe')
+  useDocumentTitle('Share a recipe')
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { user } = useAuth()
   const [submitError, setSubmitError] = useState(null)
   const {
     register,
@@ -42,11 +44,14 @@ function CreateRecipePage() {
         ...values,
         ingredients: parseIngredients(values.ingredients),
         steps: parseSteps(values.steps),
+        authorId: user.id,
+        authorName: user.displayName,
+        createdAt: new Date().toISOString(),
       })
-      showToast('Recipe saved')
+      showToast('Recipe shared')
       navigate('/recipes')
     } catch {
-      setSubmitError('Could not save the recipe. Is the API running?')
+      setSubmitError('Could not share the recipe. Is the API running?')
     }
   }
 
@@ -55,12 +60,12 @@ function CreateRecipePage() {
       <nav className="mb-4 text-sm" aria-label="Breadcrumb">
         <Link to="/recipes" className="text-primary hover:underline">Recipes</Link>
         <span className="mx-2 text-muted">/</span>
-        <span className="text-muted">Add a recipe</span>
+        <span className="text-muted">Share a recipe</span>
       </nav>
 
       <Card>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-          <h1 className="text-2xl font-bold">Add a recipe</h1>
+          <h1 className="text-2xl font-bold">Share a recipe</h1>
 
           <Input label="Title" error={errors.title?.message} {...register('title')} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -80,7 +85,7 @@ function CreateRecipePage() {
           {submitError && <p className="text-sm text-danger">{submitError}</p>}
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={() => navigate('/recipes')}>Cancel</Button>
-            <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : 'Save recipe'}</Button>
+            <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sharing...' : 'Share recipe'}</Button>
           </div>
         </form>
       </Card>

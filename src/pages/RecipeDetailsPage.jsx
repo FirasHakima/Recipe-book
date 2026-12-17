@@ -1,16 +1,22 @@
 import { useCallback, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
-import FavoriteButton from '../components/ui/FavoriteButton'
+import Avatar from '../components/ui/Avatar'
+import LikeButton from '../components/ui/LikeButton'
 import ServingsStepper from '../components/recipes/ServingsStepper'
+import CommentSection from '../components/recipes/CommentSection'
 import { categoryIcons } from '../data/categories'
-import { deleteRecipe, getRecipe, updateRecipe } from '../services/recipeService'
+import { deleteRecipe, getRecipe } from '../services/recipeService'
+import { sendMessage } from '../services/messageService'
+import { getUsers } from '../services/userService'
 import { formatIngredient, scaleQuantity } from '../utils/ingredients'
+import { useAuth } from '../context/AuthContext'
 import { useShopping } from '../context/ShoppingContext'
 import { useToast } from '../context/ToastContext'
 import useFetch from '../hooks/useFetch'
+import useLikes from '../hooks/useLikes'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
 // Composition: Section wraps any children.
@@ -26,15 +32,20 @@ function Section({ title, children }) {
 function RecipeDetailsPage() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const { user } = useAuth()
   const { showToast } = useToast()
   const { addItems } = useShopping()
+  const likes = useLikes()
 
   const fetchRecipe = useCallback((signal) => getRecipe(id, signal), [id])
-  const { data: recipe, isLoading, error, refetch } = useFetch(fetchRecipe)
+  const { data: recipe, isLoading, error } = useFetch(fetchRecipe)
+  const { data: users } = useFetch(getUsers)
   useDocumentTitle(recipe?.title)
 
   const [chosenServings, setChosenServings] = useState(null) // null = the recipe's own servings
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [friendId, setFriendId] = useState('')
 
   if (isLoading) return <p className="mx-auto max-w-5xl p-8 text-muted">Loading recipe...</p>
   if (error || !recipe) {
@@ -51,28 +62,51 @@ function RecipeDetailsPage() {
     ingredient,
     quantity: scaleQuantity(ingredient.quantity, recipe.servings, servings),
   }))
+  const isOwner = user?.id === recipe.authorId
+  const friends = (users ?? []).filter((u) => u.id !== user?.id)
 
-  const handleFavorite = async () => {
-    try {
-      await updateRecipe(recipe.id, { favorite: !recipe.favorite })
-      refetch()
-    } catch {
-      showToast('Could not update the favorite', 'danger')
-    }
+  const requireSignIn = () => {
+    navigate('/signin', { state: { from: location.pathname } })
   }
 
   const handleAddToShopping = async () => {
+    if (!user) return requireSignIn()
     try {
       await addItems(
-        scaled.map(({ ingredient, quantity }) => ({
-          label: formatIngredient(ingredient, quantity),
-          recipeTitle: recipe.title,
-        })),
+        scaled.map(({ ingredient, quantity }) => ({ label: formatIngredient(ingredient, quantity), recipeTitle: recipe.title })),
       )
       showToast(`Ingredients for ${servings} added to your shopping list`)
     } catch {
       showToast('Could not update the shopping list', 'danger')
     }
+  }
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      showToast('Link copied')
+    } catch {
+      showToast('Could not copy the link', 'danger')
+    }
+  }
+
+  const handleSendToFriend = async () => {
+    if (!user) return requireSignIn()
+    if (!friendId) return undefined
+    try {
+      await sendMessage({
+        fromId: user.id,
+        toId: friendId,
+        text: 'I thought you would like this recipe:',
+        recipeId: recipe.id,
+        recipeTitle: recipe.title,
+      })
+      setFriendId('')
+      showToast('Recipe sent')
+    } catch {
+      showToast('Could not send the recipe', 'danger')
+    }
+    return undefined
   }
 
   const handleDelete = async () => {
@@ -100,9 +134,12 @@ function RecipeDetailsPage() {
             <Badge variant="neutral">{recipe.time} min</Badge>
           </div>
           <h1 className="mt-2 text-3xl font-bold">{recipe.title}</h1>
-          <p className="mt-1 text-muted">{recipe.description}</p>
+          <Link to={`/users/${recipe.authorId}`} className="mt-2 flex w-fit items-center gap-2 text-sm font-semibold hover:text-primary">
+            <Avatar name={recipe.authorName} size="sm" /> by {recipe.authorName}
+          </Link>
+          <p className="mt-2 text-muted">{recipe.description}</p>
         </div>
-        <FavoriteButton active={recipe.favorite} onToggle={handleFavorite} />
+        <LikeButton active={likes.isLiked(recipe.id)} count={likes.countFor(recipe.id)} onToggle={() => likes.toggle(recipe.id)} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -116,6 +153,22 @@ function RecipeDetailsPage() {
             </ul>
             <Button variant="secondary" onClick={handleAddToShopping}>Add to shopping list</Button>
           </Section>
+
+          <Section title="Share">
+            <Button variant="secondary" onClick={handleCopyLink}>Copy link</Button>
+            {user && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor="friend" className="text-sm font-semibold">Send to a cook</label>
+                <div className="flex gap-2">
+                  <select id="friend" value={friendId} onChange={(e) => setFriendId(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-border bg-white px-3 py-2">
+                    <option value="">Choose...</option>
+                    {friends.map((u) => <option key={u.id} value={u.id}>{u.displayName}</option>)}
+                  </select>
+                  <Button disabled={!friendId} onClick={handleSendToFriend}>Send</Button>
+                </div>
+              </div>
+            )}
+          </Section>
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-2">
@@ -125,17 +178,23 @@ function RecipeDetailsPage() {
             </ol>
           </Section>
 
-          <div className="flex justify-end">
-            {confirmDelete ? (
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-danger">Delete this recipe for good?</span>
-                <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(false)}>Keep it</Button>
-                <Button size="sm" variant="danger" onClick={handleDelete}>Delete</Button>
-              </div>
-            ) : (
-              <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(true)}>Delete recipe</Button>
-            )}
-          </div>
+          <Section title="Comments">
+            <CommentSection recipeId={recipe.id} />
+          </Section>
+
+          {isOwner && (
+            <div className="flex justify-end">
+              {confirmDelete ? (
+                <div className="flex items-center gap-3">
+                  <span className="text-sm text-danger">Delete this recipe for good?</span>
+                  <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(false)}>Keep it</Button>
+                  <Button size="sm" variant="danger" onClick={handleDelete}>Delete</Button>
+                </div>
+              ) : (
+                <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(true)}>Delete recipe</Button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

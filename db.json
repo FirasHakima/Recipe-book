@@ -1,52 +1,309 @@
 {
   "recipes": [
-    { "id": "1", "title": "Shakshuka", "category": "Breakfast", "time": 30, "servings": 2, "favorite": true,
+    {
+      "id": "1",
+      "title": "Shakshuka",
+      "category": "Breakfast",
+      "time": 30,
+      "servings": 2,
       "description": "Eggs poached in a spiced tomato and pepper sauce, perfect with fresh bread.",
       "ingredients": [
-        { "quantity": 4, "unit": "", "name": "eggs" },
-        { "quantity": 400, "unit": "g", "name": "crushed tomatoes" },
-        { "quantity": 1, "unit": "", "name": "red pepper" },
-        { "quantity": 1, "unit": "", "name": "onion" },
-        { "quantity": 1, "unit": "tsp", "name": "cumin" }
+        {
+          "quantity": 4,
+          "unit": "",
+          "name": "eggs"
+        },
+        {
+          "quantity": 400,
+          "unit": "g",
+          "name": "crushed tomatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "name": "red pepper"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "name": "onion"
+        },
+        {
+          "quantity": 1,
+          "unit": "tsp",
+          "name": "cumin"
+        }
       ],
-      "steps": ["Fry the chopped onion and pepper for 5 minutes.", "Add cumin and tomatoes, simmer 10 minutes.", "Make small wells, crack in the eggs and cover for 6 minutes.", "Serve hot with bread."] },
-    { "id": "2", "title": "Couscous with vegetables", "category": "Dinner", "time": 60, "servings": 4, "favorite": false,
+      "steps": [
+        "Fry the chopped onion and pepper for 5 minutes.",
+        "Add cumin and tomatoes, simmer 10 minutes.",
+        "Make small wells, crack in the eggs and cover for 6 minutes.",
+        "Serve hot with bread."
+      ],
+      "authorId": "1",
+      "authorName": "Amel Ben Salah",
+      "createdAt": "2026-12-01T12:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Couscous with vegetables",
+      "category": "Dinner",
+      "time": 60,
+      "servings": 4,
       "description": "A Tunisian classic: tender vegetables in a fragrant broth over steamed couscous.",
       "ingredients": [
-        { "quantity": 500, "unit": "g", "name": "couscous" },
-        { "quantity": 3, "unit": "", "name": "carrots" },
-        { "quantity": 2, "unit": "", "name": "zucchini" },
-        { "quantity": 200, "unit": "g", "name": "chickpeas" },
-        { "quantity": 2, "unit": "tbsp", "name": "harissa" }
+        {
+          "quantity": 500,
+          "unit": "g",
+          "name": "couscous"
+        },
+        {
+          "quantity": 3,
+          "unit": "",
+          "name": "carrots"
+        },
+        {
+          "quantity": 2,
+          "unit": "",
+          "name": "zucchini"
+        },
+        {
+          "quantity": 200,
+          "unit": "g",
+          "name": "chickpeas"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "harissa"
+        }
       ],
-      "steps": ["Simmer carrots and chickpeas in water with harissa for 25 minutes.", "Add zucchini and cook 15 more minutes.", "Steam the couscous with a little oil.", "Serve the couscous topped with vegetables and broth."] },
-    { "id": "3", "title": "Greek salad", "category": "Lunch", "time": 10, "servings": 2, "favorite": false,
+      "steps": [
+        "Simmer carrots and chickpeas in water with harissa for 25 minutes.",
+        "Add zucchini and cook 15 more minutes.",
+        "Steam the couscous with a little oil.",
+        "Serve the couscous topped with vegetables and broth."
+      ],
+      "authorId": "2",
+      "authorName": "Karim Trabelsi",
+      "createdAt": "2026-12-02T12:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Greek salad",
+      "category": "Lunch",
+      "time": 10,
+      "servings": 2,
       "description": "Crunchy, fresh and ready in ten minutes.",
       "ingredients": [
-        { "quantity": 3, "unit": "", "name": "tomatoes" },
-        { "quantity": 1, "unit": "", "name": "cucumber" },
-        { "quantity": 150, "unit": "g", "name": "feta" },
-        { "quantity": 2, "unit": "tbsp", "name": "olive oil" }
+        {
+          "quantity": 3,
+          "unit": "",
+          "name": "tomatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "name": "cucumber"
+        },
+        {
+          "quantity": 150,
+          "unit": "g",
+          "name": "feta"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "olive oil"
+        }
       ],
-      "steps": ["Cut the vegetables into chunks.", "Add feta and olive oil.", "Toss gently and serve."] },
-    { "id": "4", "title": "Chocolate mug cake", "category": "Dessert", "time": 5, "servings": 1, "favorite": false,
+      "steps": [
+        "Cut the vegetables into chunks.",
+        "Add feta and olive oil.",
+        "Toss gently and serve."
+      ],
+      "authorId": "1",
+      "authorName": "Amel Ben Salah",
+      "createdAt": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Chocolate mug cake",
+      "category": "Dessert",
+      "time": 5,
+      "servings": 1,
       "description": "A warm single-serving cake made in the microwave.",
       "ingredients": [
-        { "quantity": 4, "unit": "tbsp", "name": "flour" },
-        { "quantity": 2, "unit": "tbsp", "name": "cocoa powder" },
-        { "quantity": 3, "unit": "tbsp", "name": "sugar" },
-        { "quantity": 3, "unit": "tbsp", "name": "milk" }
+        {
+          "quantity": 4,
+          "unit": "tbsp",
+          "name": "flour"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "cocoa powder"
+        },
+        {
+          "quantity": 3,
+          "unit": "tbsp",
+          "name": "sugar"
+        },
+        {
+          "quantity": 3,
+          "unit": "tbsp",
+          "name": "milk"
+        }
       ],
-      "steps": ["Mix everything in a large mug.", "Microwave for 90 seconds.", "Let it rest one minute before eating."] },
-    { "id": "5", "title": "Pasta al limone", "category": "Dinner", "time": 20, "servings": 2, "favorite": true,
+      "steps": [
+        "Mix everything in a large mug.",
+        "Microwave for 90 seconds.",
+        "Let it rest one minute before eating."
+      ],
+      "authorId": "3",
+      "authorName": "Sarra Gharbi",
+      "createdAt": "2026-12-04T12:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Pasta al limone",
+      "category": "Dinner",
+      "time": 20,
+      "servings": 2,
       "description": "Creamy lemon pasta with only five ingredients.",
       "ingredients": [
-        { "quantity": 200, "unit": "g", "name": "spaghetti" },
-        { "quantity": 1, "unit": "", "name": "lemon" },
-        { "quantity": 50, "unit": "g", "name": "parmesan" },
-        { "quantity": 30, "unit": "g", "name": "butter" }
+        {
+          "quantity": 200,
+          "unit": "g",
+          "name": "spaghetti"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "name": "lemon"
+        },
+        {
+          "quantity": 50,
+          "unit": "g",
+          "name": "parmesan"
+        },
+        {
+          "quantity": 30,
+          "unit": "g",
+          "name": "butter"
+        }
       ],
-      "steps": ["Boil the spaghetti in salted water.", "Melt the butter with lemon zest and juice.", "Toss the pasta with the sauce and parmesan, adding pasta water as needed."] }
+      "steps": [
+        "Boil the spaghetti in salted water.",
+        "Melt the butter with lemon zest and juice.",
+        "Toss the pasta with the sauce and parmesan, adding pasta water as needed."
+      ],
+      "authorId": "2",
+      "authorName": "Karim Trabelsi",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    }
   ],
-  "shopping": []
+  "shopping": [],
+  "users": [
+    {
+      "id": "1",
+      "username": "amel_cooks",
+      "displayName": "Amel Ben Salah",
+      "email": "amel@example.com",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "bio": "Home cook from Tunis. Spices over everything.",
+      "createdAt": "2026-11-02T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "username": "karim_kitchen",
+      "displayName": "Karim Trabelsi",
+      "email": "karim@example.com",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "bio": "Quick weeknight dinners.",
+      "createdAt": "2026-11-05T10:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "username": "sarra_bakes",
+      "displayName": "Sarra Gharbi",
+      "email": "sarra@example.com",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "bio": "Desserts and breakfast. Always hungry.",
+      "createdAt": "2026-11-09T10:00:00.000Z"
+    }
+  ],
+  "likes": [
+    {
+      "id": "1",
+      "recipeId": "1",
+      "userId": "2"
+    },
+    {
+      "id": "2",
+      "recipeId": "1",
+      "userId": "3"
+    },
+    {
+      "id": "3",
+      "recipeId": "5",
+      "userId": "1"
+    },
+    {
+      "id": "4",
+      "recipeId": "4",
+      "userId": "1"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "recipeId": "1",
+      "userId": "2",
+      "userName": "Karim Trabelsi",
+      "text": "Made this on Sunday, the cumin makes it. Thanks!",
+      "createdAt": "2026-12-10T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "recipeId": "4",
+      "userId": "1",
+      "userName": "Amel Ben Salah",
+      "text": "Dangerous recipe. I made two.",
+      "createdAt": "2026-12-11T20:00:00.000Z"
+    }
+  ],
+  "follows": [
+    {
+      "id": "1",
+      "followerId": "2",
+      "followingId": "1"
+    },
+    {
+      "id": "2",
+      "followerId": "3",
+      "followingId": "1"
+    },
+    {
+      "id": "3",
+      "followerId": "1",
+      "followingId": "3"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1",
+      "fromId": "2",
+      "toId": "1",
+      "text": "Hi Amel! Do you have a good couscous broth tip?",
+      "createdAt": "2026-12-12T18:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "fromId": "1",
+      "toId": "2",
+      "text": "Yes: let the harissa fry in oil first. It changes everything.",
+      "createdAt": "2026-12-12T18:05:00.000Z"
+    }
+  ]
 }

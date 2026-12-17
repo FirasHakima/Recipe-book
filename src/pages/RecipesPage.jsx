@@ -5,8 +5,10 @@ import CategoryFilter from '../components/recipes/CategoryFilter'
 import SearchBar from '../components/ui/SearchBar'
 import Button from '../components/ui/Button'
 import { categories } from '../data/categories'
-import { getRecipes, updateRecipe } from '../services/recipeService'
-import { useToast } from '../context/ToastContext'
+import { getRecipes } from '../services/recipeService'
+import { useAuth } from '../context/AuthContext'
+import useLikes from '../hooks/useLikes'
+import useFollows from '../hooks/useFollows'
 import useFetch from '../hooks/useFetch'
 import useDebounce from '../hooks/useDebounce'
 import useDocumentTitle from '../hooks/useDocumentTitle'
@@ -14,12 +16,15 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 function RecipesPage() {
   useDocumentTitle('Recipes')
   const navigate = useNavigate()
-  const { showToast } = useToast()
+  const { user } = useAuth()
   const { data, isLoading, error, refetch } = useFetch(getRecipes)
+  const likes = useLikes()
+  const follows = useFollows()
 
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
-  const [favoritesOnly, setFavoritesOnly] = useState(false)
+  const [likedOnly, setLikedOnly] = useState(false)
+  const [followingOnly, setFollowingOnly] = useState(false)
   const searchRef = useRef(null)
   const debouncedSearch = useDebounce(search)
 
@@ -30,38 +35,36 @@ function RecipesPage() {
   // Search matches the title OR any ingredient.
   const filtered = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase()
+    const followingIds = user ? follows.followingIdsOf(user.id) : []
     return (data ?? []).filter((recipe) => {
       const matchCategory = category === 'All' || recipe.category === category
       const matchSearch =
         recipe.title.toLowerCase().includes(query) ||
         recipe.ingredients.some((i) => i.name.toLowerCase().includes(query))
-      return matchCategory && matchSearch && (!favoritesOnly || recipe.favorite)
+      return (
+        matchCategory &&
+        matchSearch &&
+        (!likedOnly || likes.isLiked(recipe.id)) &&
+        (!followingOnly || followingIds.includes(recipe.authorId))
+      )
     })
-  }, [data, debouncedSearch, category, favoritesOnly])
-
-  const handleToggleFavorite = async (recipe) => {
-    try {
-      await updateRecipe(recipe.id, { favorite: !recipe.favorite })
-      refetch()
-    } catch {
-      showToast('Could not update the favorite', 'danger')
-    }
-  }
+  }, [data, debouncedSearch, category, likedOnly, followingOnly, user, likes, follows])
 
   const resetFilters = () => {
     setSearch('')
     setCategory('All')
-    setFavoritesOnly(false)
+    setLikedOnly(false)
+    setFollowingOnly(false)
   }
 
   return (
     <div className="mx-auto max-w-5xl p-4 sm:p-8">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold">What are we cooking?</h1>
+          <h1 className="text-3xl font-bold">Discover recipes</h1>
           <p className="mt-1 text-sm text-muted">Search by name or by an ingredient you already have.</p>
         </div>
-        <Button onClick={() => navigate('/recipes/new')}>Add a recipe</Button>
+        <Button onClick={() => navigate('/recipes/new')}>Share a recipe</Button>
       </div>
 
       <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-end">
@@ -69,9 +72,16 @@ function RecipesPage() {
           <SearchBar ref={searchRef} value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <CategoryFilter categories={categories} selected={category} onChange={setCategory} />
-        <Button size="sm" variant={favoritesOnly ? 'primary' : 'secondary'} aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly((v) => !v)}>
-          Favorites only
-        </Button>
+        {user && (
+          <div className="flex gap-2">
+            <Button size="sm" variant={followingOnly ? 'primary' : 'secondary'} aria-pressed={followingOnly} onClick={() => setFollowingOnly((v) => !v)}>
+              Following
+            </Button>
+            <Button size="sm" variant={likedOnly ? 'primary' : 'secondary'} aria-pressed={likedOnly} onClick={() => setLikedOnly((v) => !v)}>
+              Liked
+            </Button>
+          </div>
+        )}
       </div>
 
       {isLoading && <p className="text-muted">Loading recipes...</p>}
@@ -95,9 +105,12 @@ function RecipesPage() {
                   time={recipe.time}
                   servings={recipe.servings}
                   description={recipe.description}
-                  favorite={recipe.favorite}
+                  authorId={recipe.authorId}
+                  authorName={recipe.authorName}
+                  likes={likes.countFor(recipe.id)}
+                  liked={likes.isLiked(recipe.id)}
                   onOpen={() => navigate(`/recipes/${recipe.id}`)}
-                  onToggleFavorite={() => handleToggleFavorite(recipe)}
+                  onToggleLike={() => likes.toggle(recipe.id)}
                 />
               ))}
             </div>
