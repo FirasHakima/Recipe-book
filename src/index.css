@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+
+  --color-primary: #2F6F4E;
+  --color-primary-soft: #E3F1E9;
+  --color-accent: #F2C94C;
+  --color-foreground: #1B2B25;
+  --color-muted: #55645D;
+  --color-border: #DCE4DF;
+  --color-background: #F5F7F4;
+  --color-success: #15803D;
+  --color-success-soft: #DCFCE7;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEE2E2;
+}
+
+h1, h2, h3 { font-family: var(--font-display); }
