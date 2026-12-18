@@ -203,7 +203,43 @@
       "createdAt": "2026-12-05T12:00:00.000Z"
     }
   ],
-  "shopping": [],
+  "shopping": [
+    {
+      "label": "4 eggs",
+      "recipeTitle": "Shakshuka",
+      "userId": "cQFT3STagcA",
+      "done": false,
+      "id": "2nm1d_F5o4E"
+    },
+    {
+      "label": "400 g crushed tomatoes",
+      "recipeTitle": "Shakshuka",
+      "userId": "cQFT3STagcA",
+      "done": false,
+      "id": "TZTSzXtD9Ps"
+    },
+    {
+      "label": "1 red pepper",
+      "recipeTitle": "Shakshuka",
+      "userId": "cQFT3STagcA",
+      "done": false,
+      "id": "Qc5NsgXmTi4"
+    },
+    {
+      "label": "1 onion",
+      "recipeTitle": "Shakshuka",
+      "userId": "cQFT3STagcA",
+      "done": false,
+      "id": "4v9jd5IGpf0"
+    },
+    {
+      "label": "1 tsp cumin",
+      "recipeTitle": "Shakshuka",
+      "userId": "cQFT3STagcA",
+      "done": false,
+      "id": "G8Ll0lIQY2Q"
+    }
+  ],
   "users": [
     {
       "id": "1",
@@ -231,6 +267,15 @@
       "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
       "bio": "Desserts and breakfast. Always hungry.",
       "createdAt": "2026-11-09T10:00:00.000Z"
+    },
+    {
+      "displayName": "Firas",
+      "username": "firas_hakima",
+      "email": "firashk0007@gmail.com",
+      "passwordHash": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+      "bio": "",
+      "createdAt": "2026-12-17T21:56:14.280Z",
+      "id": "cQFT3STagcA"
     }
   ],
   "likes": [
@@ -304,6 +349,35 @@
       "toId": "2",
       "text": "Yes: let the harissa fry in oil first. It changes everything.",
       "createdAt": "2026-12-12T18:05:00.000Z"
+    },
+    {
+      "fromId": "cQFT3STagcA",
+      "toId": "1",
+      "text": "hello amel",
+      "createdAt": "2026-12-17T21:56:52.101Z",
+      "id": "gkDgwiEasz8"
+    },
+    {
+      "fromId": "1",
+      "toId": "cQFT3STagcA",
+      "text": "bonjour firas",
+      "createdAt": "2026-12-17T21:59:41.774Z",
+      "id": "uJc5scEJIUU"
+    },
+    {
+      "fromId": "2",
+      "toId": "cQFT3STagcA",
+      "text": "ahla firas",
+      "createdAt": "2026-12-17T21:59:56.347Z",
+      "id": "ktyHAshxII4"
+    },
+    {
+      "fromId": "2",
+      "toId": "cQFT3STagcA",
+      "text": "test",
+      "createdAt": "2026-12-17T22:00:02.948Z",
+      "id": "EuzfZUNnrq8"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
